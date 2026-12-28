@@ -1,7 +1,6 @@
 'use server';
 
 import { and, eq, isNull, asc, sql } from 'drizzle-orm';
-import { revalidatePath } from 'next/cache';
 import { db } from '@/db/db';
 import { consentTopic } from '@/db/schema/consent-topics';
 import { consentResponse } from '@/db/schema/consent-responses';
@@ -69,9 +68,8 @@ async function ensureUniqueOfficialName(
   }
 }
 
-function refreshTopics(guildId: string) {
-  revalidatePath(`/g/${guildId}/admin`);
-}
+// The editor applies successful mutations locally. Refreshing the admin page here
+// would reload unrelated Discord-backed settings after every topic edit.
 
 export const getOfficialConsentTopics = asResult(
   'getOfficialConsentTopics',
@@ -121,7 +119,6 @@ export const addOfficialConsentTopic = asResult(
         parentTopicId: consentTopic.parentTopicId,
         name: consentTopic.name,
       });
-    refreshTopics(guildId);
     return created;
   },
   'Could not add consent topic.',
@@ -157,7 +154,6 @@ export const renameOfficialConsentTopic = asResult(
           .where(and(eq(consentResponse.guildId, guildId), eq(consentResponse.topicId, id)));
       }
     });
-    refreshTopics(guildId);
   },
   'Could not rename consent topic.',
 );
@@ -172,7 +168,6 @@ export const deleteOfficialConsentTopic = asResult(
       .returning({ id: consentTopic.id });
     if (!deleted) throw new ActionError('Topic not found.');
     // DB foreign key cascades from parent to its subtopics.
-    refreshTopics(guildId);
   },
   'Could not remove consent topic.',
 );

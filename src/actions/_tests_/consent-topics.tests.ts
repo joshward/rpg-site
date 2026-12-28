@@ -143,7 +143,7 @@ describe('official consent topics', () => {
       name: 'Spiders',
       parentTopicId: null,
     });
-    expect(mocks.revalidatePath).toHaveBeenCalledWith('/g/guild-1/admin');
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
   it('requires an explicit keep/clear choice when renaming', async () => {
@@ -191,9 +191,8 @@ describe('official consent topics', () => {
     expect(set).toHaveBeenCalledWith({ name: 'New', revision: expect.anything() });
     expect(mocks.delete).toHaveBeenCalledOnce();
     expect(deleteWhere).toHaveBeenCalledOnce();
-    expect(mocks.revalidatePath).toHaveBeenCalledWith('/g/guild-1/admin');
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
 
-    mocks.revalidatePath.mockClear();
     deleteWhere.mockRejectedValueOnce(new Error('Clear failed'));
     expect((await renameOfficialConsentTopic('guild-1', 'topic-1', 'New', 'clear')).type).toBe(
       'failure',
@@ -238,6 +237,7 @@ describe('official consent topics', () => {
       where: () => ({ returning: () => Promise.resolve([{ id: 'topic-1' }]) }),
     });
     expect((await deleteOfficialConsentTopic('guild-1', 'topic-1')).type).toBe('success');
-    expect(mocks.revalidatePath).toHaveBeenCalledWith('/g/guild-1/admin');
+    expect(mocks.ensureAdmin).toHaveBeenCalledWith('guild-1');
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 });
