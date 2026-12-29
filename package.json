@@ -74,7 +74,7 @@
     "jsdom": "^31.3.0",
     "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
-    "storybook": "^10.6.2",
+    "storybook": "^11.1.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.16",
     "typescript": "^5",
