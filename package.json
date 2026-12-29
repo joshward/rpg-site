@@ -82,6 +82,9 @@
     "vitest": "5.1.2"
   },
   "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser@6.0.10": "6.1.6"
+    },
     "better-auth": {
       "drizzle-orm": "$drizzle-orm"
     },
