@@ -9,7 +9,6 @@ export interface FormInputProps extends Omit<FormFieldProps, 'children' | 'onCha
   value?: string | number;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
-  name?: string;
 }
 
 /**

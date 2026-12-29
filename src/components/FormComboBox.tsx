@@ -12,7 +12,6 @@ export interface FormComboBoxProps<
   onValueChange?: (value: M extends true ? T[] : T | null) => void;
   multiple?: M;
   placeholder?: string;
-  disabled?: boolean;
   size?: 'sm' | 'md' | 'lg';
   comboProps?: Partial<ComboboxProps<T, M>>;
 }
